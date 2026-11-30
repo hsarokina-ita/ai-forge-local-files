@@ -70,12 +70,6 @@ Authority order: PRD / architecture-spine > ticket's user story > live instructi
 
 ## Commit hygiene
 
-### Never stage on the user's behalf
-
-Staging is the user's review step: a file in the index means they looked at it and approved it. Never run `git add`, `git rm --cached`, `git commit -a`, or `git commit <pathspec>`. Commit with a bare `git commit`, taking exactly what the index already holds.
-
-If the index is empty, or if changes that look like part of the same work are still unstaged or untracked, list them and stop — the user decides what belongs in the commit. Never stage them, and never commit around them silently.
-
 ### Never unstage files you didn't stage
 
 A file already staged (in the index) when you start working may be the user's own review step, done before you touched anything — not leftover noise from a prior agent run. Never run `git reset`, `git restore --staged`, or anything else that unstages, on the assumption that staged content must be accidental or stale. If staged files are confusing or inconvenient given what you're about to do (e.g. you need to edit a file that's already staged), stop and ask the user what they staged and why, rather than clearing it to get a clean slate. If your own edits land on top of a file the user had staged, say so explicitly and ask whether they want the new content staged, or want to review and restage it themselves — don't silently leave it in a mixed state either.
@@ -192,3 +186,7 @@ I have a read-only connection string for the AI Forge prod SQL Server database `
 ```bash
 GODEBUG=x509negativeserial=1 SQLCMDPASSWORD='<password>' sqlcmd -S ai-forge-prod.vention.local,1933 -d AiMetrics -U <user> -C -Q "<query>"
 ```
+
+## Database migrations in work in progress
+
+While a work item is not merged into a shared branch or deployed, change its own migrations instead of adding new ones, and regenerate the model snapshot.
