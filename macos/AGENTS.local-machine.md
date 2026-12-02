@@ -1,6 +1,10 @@
-# Playwright standalone browser — this machine
+# This machine — macOS
 
-Machine-specific procedure referenced by `AGENTS.local.md`. Platform: macOS, using the Playwright-managed Chromium build via `npx` with a dedicated persistent profile (no OS service manager involved).
+Machine-specific setup referenced by `AGENTS.local.md`. Read the section that matches the task before you act on it.
+
+## Playwright standalone browser
+
+The browser is the Playwright-managed Chromium build, run via `npx` with a dedicated persistent profile (no OS service manager involved).
 
 For interactive AI Forge browser work, use the Playwright-managed Chromium build with the dedicated persistent profile configured in:
 

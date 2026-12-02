@@ -2,7 +2,7 @@
 
 ## This machine
 
-Each machine keeps its own setup notes in a file at the workspace root: `AGENTS.local.linux.md` on the Linux machine, `AGENTS.local.playwright.md` on a machine that has only browser notes. Before local setup, Docker, the app stack, a local database or browser work, read the section of that file that covers it and follow it; it overrides the repositories' scripts and the skills where they disagree. When you find something about this machine that differs from what the repositories or skills assume, tell the user and propose a line for that file.
+This machine's own setup notes are in `AGENTS.local-machine.md` at the workspace root. Before local setup, Docker, the app stack, a local database or browser work, read the section of that file that covers it and follow it; it overrides the repositories' scripts and the skills where they disagree. When you find something about this machine that differs from what the repositories or skills assume, tell the user and propose a line for that file.
 
 ## Clickable file references
 
@@ -101,7 +101,7 @@ You may start, stop and redeploy any part of the app stack yourself — infrastr
 
 Before starting anything, check whether it is already running:
 
-- Check that Docker is running with `docker info`. If it is not, start it as the machine file says (see "This machine") and wait until `docker info` answers. If it fails to start, tell the user.
+- Check that Docker is running with `docker info`. If it is not, start it as `AGENTS.local-machine.md` says and wait until `docker info` answers. If it fails to start, tell the user.
 - List the containers that are already up:
 
 ```bash
@@ -164,7 +164,7 @@ How to run Node commands can be machine-specific. If `AGENTS.local.node.md` exis
 
 Never use the VS Code embedded browser or `playwright-cli open --headed`. Browser work runs against a real standalone window, and an already-running instance is reused rather than a second one launched.
 
-How to check for, launch, and attach to that browser is machine-specific. Read the browser section of the machine file (see "This machine") before any browser work and follow it exactly. If the machine has no such file or section, follow the `playwright-cli` skill's own guidance within the policy above.
+How to check for, launch, and attach to that browser is machine-specific. Read the browser section of `AGENTS.local-machine.md` before any browser work and follow it exactly. If that file has no browser section, follow the `playwright-cli` skill's own guidance within the policy above.
 
 ## Agent-created worktrees — missing `.worktreeinclude` files
 
