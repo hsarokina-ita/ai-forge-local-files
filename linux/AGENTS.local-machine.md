@@ -31,6 +31,14 @@ docker compose -f docker-compose.yml -f docker-compose.services.yml -f docker-co
   Set the image tag variable of the service you recreate as well (`WOD_AI_FORGE_SERVICE_VERSION`, `WOD_AI_FORGE_API_VERSION`, `AIFORGE_FRONTEND_VERSION`, `METRICSERVICE_VERSION`, `COMPANYAPISERVICE_VERSION`).
 - `sqlcmd` in the container is `/opt/mssql-tools18/bin/sqlcmd -C`; add `-I` for inserts. SQL Server listens on `localhost:1933`, database `AiWodAiForge`.
 - Docker reports `wod-ai-forge-sqlserver-1` as `unhealthy`: the compose health check calls the 2019 path `/opt/mssql-tools/bin/sqlcmd`. The server itself works; do not recreate it to fix the status.
+- Production runs SQL Server 2019 CU25-GDR (15.0.4360.2) Express on Linux, every AI Forge database at compatibility level 150. To compile queries the way production does, every local database and `model` are at compatibility level 150. A database created later inherits 150 from `model`; one restored or attached from elsewhere keeps its own level, and a recreated data volume starts at 160. Set such a database back to 150:
+
+```bash
+docker exec -e SQLCMDPASSWORD="<SQLSERVER_SA_PASSWORD from localhost.env>" wod-ai-forge-sqlserver-1 \
+  /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -Q "ALTER DATABASE [<database>] SET COMPATIBILITY_LEVEL = 150"
+```
+
+- Level 150 does not hide T-SQL that SQL Server 2022 accepts at every level, such as `GREATEST`, `LEAST` and `IS [NOT] DISTINCT FROM`. A query that uses it runs locally and fails in production; keep hand-written SQL and migrations to what SQL Server 2019 supports.
 
 ## Playwright standalone browser
 
