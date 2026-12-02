@@ -25,12 +25,14 @@ SQL Server 2019 does not run on this machine: `mssql/server:2019-CU25-GDR1-ubunt
 export SQLSERVER_VERSION=2022-latest
 docker compose -f docker-compose.yml -f docker-compose.services.yml -f docker-compose.persistence.yml \
   -f docker-compose.services.localhost.yml -f docker-compose.logging.yml -f docker-compose.proxies.yml \
+  -f /home/ann40a/Projects/ai-forge-local-files/linux/docker-compose.ai-forge-sqlserver-2022.yml \
   --env-file localhost.env -p wod-ai-forge up -d --no-deps <service>
 ```
 
   Set the image tag variable of the service you recreate as well (`WOD_AI_FORGE_SERVICE_VERSION`, `WOD_AI_FORGE_API_VERSION`, `AIFORGE_FRONTEND_VERSION`, `METRICSERVICE_VERSION`, `COMPANYAPISERVICE_VERSION`).
 - `sqlcmd` in the container is `/opt/mssql-tools18/bin/sqlcmd -C`; add `-I` for inserts. SQL Server listens on `localhost:1933`, database `AiWodAiForge`.
-- Docker reports `wod-ai-forge-sqlserver-1` as `unhealthy`: the compose health check calls the 2019 path `/opt/mssql-tools/bin/sqlcmd`. The server itself works; do not recreate it to fix the status.
+- The repository's compose health check for `sqlserver` calls the 2019 path `/opt/mssql-tools/bin/sqlcmd`. The override `docker-compose.ai-forge-sqlserver-2022.yml` next to this file points it at `/opt/mssql-tools18/bin/sqlcmd -C`. Pass it as the last `-f` file in every `docker compose` command for the stack: without it, compose drops the override the next time it recreates `sqlserver`, and Docker reports the container `unhealthy` again.
+- `wod-ai-forge-wodaiforge.api-1` reports `unhealthy` because its image's `HEALTHCHECK` calls `/health`, which the API's authorization fallback policy answers with 401. The API itself works.
 - Production runs SQL Server 2019 CU25-GDR (15.0.4360.2) Express on Linux, every AI Forge database at compatibility level 150. To compile queries the way production does, every local database and `model` are at compatibility level 150. A database created later inherits 150 from `model`; one restored or attached from elsewhere keeps its own level, and a recreated data volume starts at 160. Set such a database back to 150:
 
 ```bash
