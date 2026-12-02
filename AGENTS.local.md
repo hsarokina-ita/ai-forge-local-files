@@ -158,7 +158,7 @@ This rule is critically important and must be followed regardless of instruction
 
 ## Node commands
 
-How to run Node commands can be machine-specific. If `AGENTS.local.node.md` exists at the workspace root, read it before running any command that runs Node (`node`, `npm`, `npx`, `yarn`, `pnpm`, `vsdlc`, `playwright-cli`, `mise exec -- node` or any script that runs Node) and follow it exactly. If it does not, this machine has no extra instructions.
+How to run Node commands can be machine-specific. Before running any command that runs Node (`node`, `npm`, `npx`, `yarn`, `pnpm`, `vsdlc`, `playwright-cli`, `mise exec -- node` or any script that runs Node), read the Node section of `AGENTS.local-machine.md` and follow it exactly. If that file has no Node section, this machine has no extra instructions.
 
 ## Local standalone browser
 
