@@ -1,5 +1,9 @@
 # Local Agent Instructions
 
+## This machine
+
+Each machine keeps its own setup notes in a file at the workspace root: `AGENTS.local.linux.md` on the Linux machine, `AGENTS.local.playwright.md` on a machine that has only browser notes. Before local setup, Docker, the app stack, a local database or browser work, read the section of that file that covers it and follow it; it overrides the repositories' scripts and the skills where they disagree. When you find something about this machine that differs from what the repositories or skills assume, tell the user and propose a line for that file.
+
 ## Clickable file references
 
 Whenever the current interface supports clickable file references, always render every real file path as a clickable link. Never print such a path only as plain text or inline code.
@@ -89,40 +93,56 @@ Tests, linters, type checks, builds and other commands that take more than a few
 - Run the full suite, linter or build once, when the work is complete, before you report it as done.
 - Tell subagents the same rule when you give them work that runs such commands.
 
-## Frontend development servers
+## Running the app stack
 
-Before doing any work that requires a running frontend, check whether the expected port is already serving the application. For example, check the AI Forge frontend with:
+You may start, stop and redeploy any part of the app stack yourself — infrastructure, backend services, API gateways and the frontend — but only in Docker. Use the platform's Docker Compose scripts (see the `local-development` skill), or write your own commands and scripts when they fit the task better: `docker compose` on single services, `docker run`, a compose override file, a rebuild of one image. Keep such on-demand scripts out of the repositories (put them in your scratchpad), and they follow the same port rules as everything else. Do not launch the frontend on the host: no `yarn start`, `yarn start:local`, `npm start`, `npm run dev`, `pnpm dev`, `turbo run start`, or any equivalent command. The one host process you may start is a backend service under test, run from source as described below.
+
+### Check before you start — never a second instance
+
+Before starting anything, check whether it is already running:
+
+- Check that Docker is running with `docker info`. If it is not, start it as the machine file says (see "This machine") and wait until `docker info` answers. If it fails to start, tell the user.
+- List the containers that are already up:
+
+```bash
+docker ps --format '{{.Names}}\t{{.Ports}}'
+```
+
+- Check every host port the part you start will bind. For an HTTP service, check whether it already serves the application, for example the AI Forge frontend:
 
 ```bash
 curl -fsS -o /dev/null -w 'HTTP %{http_code}\n' --max-time 5 \
   http://localhost:8306/
 ```
 
-If the expected frontend is not available on its configured port, do not start it yourself. Do not run `yarn start`, `yarn start:local`, `npm start`, `npm run dev`, `pnpm dev`, or any equivalent command that launches a frontend application. Tell the user the service needs to be started and wait for them to start it, or to explicitly authorize starting it.
+  For any port, check whether something listens on it at all:
 
-If the user does authorize starting the service and the newly started server reports that the expected port is busy and falls back to another port, stop that server immediately. Do not continue testing against the fallback port. Re-evaluate the existing process, configured protocol, host, and port before deciding what to do next.
+```bash
+ss -ltnp | grep ':8306 '
+```
+
+- If the port already serves the application, in Docker or on the host, reuse it and start nothing.
+- If the port is held by something else, do not start the service on another port and do not remap the port in the compose files. Tell the user what holds the port and wait.
+
+If a service you started reports that its port is busy and falls back to another port, stop it immediately. Do not test against the fallback port. Re-evaluate the existing process, configured protocol, host, and port before deciding what to do next.
+
+### Backend service under test from source
+
+To test a backend change, you may run the service under test from source: stop its Docker container, then run it with `dotnet run` as the `local-development` skill describes. Apply the same port check first. If the service exposes no port (e.g. a background worker with no HTTP listener, such as `ai.metricservice`), check the process list for its executable path instead:
+
+```bash
+ps aux | grep -i "<servicename>" | grep -v grep
+```
+
+### Stop what you started
+
+Record every container and process you start, with its name or PID. When testing is done, stop only those: re-run the same check first to make sure you are stopping the instance you started, not one that predates your session. If you stopped a container to run its service from source, start that container again afterwards. Never leave anything you started running past the end of the testing session it was started for.
 
 ### Codex sandbox note
 
 Codex's sandbox has an isolated network namespace. A localhost check executed inside the sandbox can fail even when the service is running on the user's host.
 
 When Codex checks whether a user-hosted service is available on a localhost port, run the read-only check with `sandbox_permissions: "require_escalated"` so it executes in the host network context. This escalation is for network visibility, not because the check is destructive or requires `sudo`.
-
-## Backend services
-
-Unlike frontend servers, you may start a backend service yourself to run tests against it — but stop it again as soon as testing is done. Do not leave a backend service you started running once the testing session ends.
-
-Before starting a backend service:
-
-- Check that Docker is running: backend services depend on Docker-hosted databases and other infrastructure. If Docker is not running, tell the user rather than starting it yourself.
-- Check that every service the service under test depends on is already running. If a dependency is not running, tell the user rather than starting it yourself.
-- Check whether the service under test is already running before starting it, and do not start a second instance if it already is. If the service exposes a port, apply the same port check as above. If it does not (e.g. a background worker with no HTTP listener, such as `ai.metricservice`), check the process list for its executable path instead:
-
-```bash
-ps aux | grep -i "<servicename>" | grep -v grep
-```
-
-Track the PID of any instance you start yourself. When testing is done, stop only that PID — re-run the same check first to make sure you are stopping the instance you started, not one that predates your session. Never leave an agent-started instance running past the end of the testing session it was started for.
 
 ## Opening files in VS Code
 
@@ -144,7 +164,7 @@ How to run Node commands can be machine-specific. If `AGENTS.local.node.md` exis
 
 Never use the VS Code embedded browser or `playwright-cli open --headed`. Browser work runs against a real standalone window, and an already-running instance is reused rather than a second one launched.
 
-How to check for, launch, and attach to that browser is machine-specific. If `AGENTS.local.playwright.md` exists at the workspace root, read it before any browser work and follow it exactly. If it does not, this machine has no extra instructions — follow the `playwright-cli` skill's own guidance within the policy above.
+How to check for, launch, and attach to that browser is machine-specific. Read the browser section of the machine file (see "This machine") before any browser work and follow it exactly. If the machine has no such file or section, follow the `playwright-cli` skill's own guidance within the policy above.
 
 ## Agent-created worktrees — missing `.worktreeinclude` files
 

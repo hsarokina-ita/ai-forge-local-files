@@ -1,0 +1,138 @@
+# This machine — Linux
+
+Machine-specific setup referenced by `AGENTS.local.md`. Read the section that matches the task before you act on it.
+
+Platform: Linux Mint with Cinnamon on X11, kernel 6.8, systemd user services. Docker runs as Docker Desktop for Linux.
+
+## Docker
+
+Docker Desktop for Linux, context `desktop-linux`. If `docker info` does not answer, start it yourself and wait until it does:
+
+```bash
+docker desktop start
+```
+
+Do not switch the Docker context and do not start the system `docker` service instead. If Docker Desktop fails to start, tell the developer.
+
+## AI Forge local stack — SQL Server 2022
+
+SQL Server 2019 does not run on this machine: `mssql/server:2019-CU25-GDR1-ubuntu-20.04` aborts at startup with `SIGABRT`, even in a fresh container with no data volume. The AI Forge stack (`wod-ai-forge`) therefore runs `mcr.microsoft.com/mssql/server:2022-latest`, and its data volume `wod-ai-forge_sqlserver_data` was created by SQL Server 2022 and cannot go back to 2019. The repository still pins 2019 in `ai.continuousintegration/docker-compose/configurations/localhost.env`; this machine overrides it.
+
+- Every `docker compose` command for the stack exports `SQLSERVER_VERSION=2022-latest`, also when it does not target `sqlserver`: compose recreates any service whose resolved configuration changed.
+- Do not run `localhost-start.sh` (`localhost-start.ps1`, `docker-compose-up.ps1`). They bring SQL Server back on the 2019 image from `localhost.env`, and they call `/opt/mssql-tools/bin/sqlcmd`, which the 2022 image does not have. Recreate single services with `docker compose` instead, from `ai/ai.continuousintegration/docker-compose/configurations`:
+
+```bash
+export SQLSERVER_VERSION=2022-latest
+docker compose -f docker-compose.yml -f docker-compose.services.yml -f docker-compose.persistence.yml \
+  -f docker-compose.services.localhost.yml -f docker-compose.logging.yml -f docker-compose.proxies.yml \
+  --env-file localhost.env -p wod-ai-forge up -d --no-deps <service>
+```
+
+  Set the image tag variable of the service you recreate as well (`WOD_AI_FORGE_SERVICE_VERSION`, `WOD_AI_FORGE_API_VERSION`, `AIFORGE_FRONTEND_VERSION`, `METRICSERVICE_VERSION`, `COMPANYAPISERVICE_VERSION`).
+- `sqlcmd` in the container is `/opt/mssql-tools18/bin/sqlcmd -C`; add `-I` for inserts. SQL Server listens on `localhost:1933`, database `AiWodAiForge`.
+- Docker reports `wod-ai-forge-sqlserver-1` as `unhealthy`: the compose health check calls the 2019 path `/opt/mssql-tools/bin/sqlcmd`. The server itself works; do not recreate it to fix the status.
+
+## Playwright standalone browser
+
+The browser runs from Chrome for Testing in the Playwright cache.
+
+The test browser runs on its own nested X display, `:9`, served by Xephyr. On the desktop it shows up as one window titled "Forge Playwright". Chrome's requests to activate its window (on `tab-select`, or when a page opens a tab or popup) stay inside Xephyr, so the test browser never takes focus from the developer's current app. Never launch the test browser on the main display `:0`.
+
+| Unit | Runs |
+|---|---|
+| `forge-playwright-display` | Xephyr, display `:9` |
+| `forge-playwright-browser` | Chrome for Testing on `:9`, CDP on port 9224 |
+
+### 1. Reuse a running browser
+
+Check whether the existing browser's CDP endpoint is available:
+
+```bash
+curl --fail --silent --show-error http://127.0.0.1:9224/json/version
+```
+
+- If the command succeeds, the test browser is already running. Reuse it, skip to step 4, and do not launch another browser.
+- If it fails, check for both a matching browser process and any active Forge browser unit (the unit may have a numeric suffix):
+
+```bash
+pgrep -af '[c]hrome.*--remote-debugging-port=9224'
+systemctl --user list-units --type=service --state=active \
+  'forge-playwright-browser*.service'
+```
+
+- If either check finds a browser, it is still starting or its CDP endpoint is unhealthy. Do not launch another instance. Inspect matching units with `systemctl --user status 'forge-playwright-browser*.service'`, then retry the CDP check.
+- Go on to step 2 only when the CDP check fails, no matching browser process exists, and no matching Forge browser unit is active.
+
+### 2. Make sure the Xephyr display is up
+
+```bash
+systemctl --user is-active forge-playwright-display.service
+ls -l /tmp/.X11-unix/X9
+```
+
+- If the unit is active and the socket exists, reuse the display and go to step 3.
+- If the socket exists but the unit is not active, something else holds display `:9`. Do not start Xephyr and do not pick another display number. Tell the developer what holds it and wait.
+- If neither exists, start Xephyr and wait for its socket:
+
+```bash
+systemctl --user reset-failed forge-playwright-display.service 2>/dev/null
+systemd-run --user --unit=forge-playwright-display \
+  --setenv=DISPLAY=:0 \
+  --setenv=XAUTHORITY=/home/ann40a/.Xauthority \
+  /usr/bin/Xephyr :9 -screen 2560x1600 -resizeable -no-host-grab \
+  -title "Forge Playwright" -nolisten tcp
+for i in $(seq 1 20); do [ -S /tmp/.X11-unix/X9 ] && break; sleep 0.25; done
+```
+
+The Xephyr window takes focus once when it first appears, because it is a new window on the desktop. Starting or restarting the browser inside it does not.
+
+### 3. Launch Chrome on the Xephyr display
+
+The desktop runs at 192 DPI, so Chrome gets a device scale factor of 2. `--window-size` is in CSS pixels: 1280×800 fills the 2560×1600 Xephyr screen.
+
+```bash
+systemctl --user reset-failed forge-playwright-browser.service 2>/dev/null
+systemd-run --user --unit=forge-playwright-browser \
+  --setenv=DISPLAY=:9 \
+  /home/ann40a/.cache/ms-playwright/chromium-1232/chrome-linux64/chrome \
+  --user-data-dir=/tmp/forge-playwright-profile \
+  --remote-debugging-port=9224 \
+  --class=ForgePlaywright \
+  --force-device-scale-factor=2 \
+  --window-position=0,0 \
+  --window-size=1280,800 \
+  --new-window \
+  --no-first-run \
+  --no-default-browser-check \
+  http://localhost:8306
+for i in $(seq 1 30); do curl -fsS --max-time 1 http://127.0.0.1:9224/json/version >/dev/null && break; sleep 0.5; done
+```
+
+### 4. Attach Playwright
+
+Attach to the same browser and keep using the named session:
+
+```bash
+playwright-cli -s=forge-test attach --cdp=http://127.0.0.1:9224
+playwright-cli -s=forge-test snapshot
+```
+
+### 5. Stop what you started
+
+When testing is done, stop only the units you started in this session. Stop the browser before the display, because Chrome exits with its display:
+
+```bash
+playwright-cli -s=forge-test close
+systemctl --user stop forge-playwright-browser.service
+systemctl --user stop forge-playwright-display.service
+```
+
+If you reused a display or a browser that was already running, leave it running.
+
+### Limits of the nested display
+
+- Xephyr runs no window manager. Popups and undocked DevTools open as stacked windows inside it and cannot be moved or maximized. Resizing the outer window does not resize Chrome.
+- The clipboard is not shared between the desktop and the test browser.
+- Xephyr renders without the GPU, so heavy animations and WebGL use more CPU.
+
+Run the display launch, the browser launch and the CDP interaction commands with desktop/network sandbox escalation when required.
