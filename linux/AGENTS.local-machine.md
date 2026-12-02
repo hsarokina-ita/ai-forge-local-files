@@ -49,6 +49,7 @@ The test browser runs on its own nested X display, `:9`, served by Xephyr. On th
 | Unit | Runs |
 |---|---|
 | `forge-playwright-display` | Xephyr, display `:9` |
+| `forge-playwright-keyboard` | Keeps the keyboard of `:9` on the US layout |
 | `forge-playwright-browser` | Chrome for Testing on `:9`, CDP on port 9224 |
 
 ### 1. Reuse a running browser
@@ -94,16 +95,38 @@ for i in $(seq 1 20); do [ -S /tmp/.X11-unix/X9 ] && break; sleep 0.25; done
 
 The Xephyr window takes focus once when it first appears, because it is a new window on the desktop. Starting or restarting the browser inside it does not.
 
+Whether you started the display or reused it, make sure its keyboard watcher runs. Xephyr copies the desktop's `ru,us` keymap with Russian as the first group, copies it again whenever the desktop keymap is reloaded, and does not follow the desktop's layout switch, so without the watcher the developer types Cyrillic in the test browser. A one-off `setxkbmap` does not last. The watcher checks the keymap of `:9` twice a second, sets it back to US when Xephyr has replaced it, and exits with the display:
+
+```bash
+systemctl --user is-active forge-playwright-keyboard.service || {
+  systemctl --user reset-failed forge-playwright-keyboard.service 2>/dev/null
+  systemd-run --user --unit=forge-playwright-keyboard --setenv=DISPLAY=:9 /bin/bash -c '
+while keymap="$(xmodmap -pke 2>/dev/null)"; do
+  grep -q "^keycode  31 = i I" <<<"$keymap" || setxkbmap -layout us -model pc105 -rules evdev
+  sleep 0.5
+done'
+}
+```
+
 ### 3. Launch Chrome on the Xephyr display
 
-The desktop runs at 192 DPI, so Chrome gets a device scale factor of 2. `--window-size` is in CSS pixels: 1280×800 fills the 2560×1600 Xephyr screen.
+The desktop runs at 192 DPI, so Chrome gets a device scale factor of 2. `--window-size` is in CSS pixels: 1280×800 fills the 2560×1600 Xephyr screen. The profile lives in `~/.cache/forge-playwright-profile` so the developer's sign-ins survive a reboot; `/tmp` is cleared on every boot.
+
+The local AI Forge proxy (`https://localhost:9505`) serves `certificates/web/web-localhost-*.crt` from `ai.continuousintegration`, signed by "DreamTeam WOD Root CA", which neither the system nor the test browser trusts, so Chrome stops with `ERR_CERT_AUTHORITY_INVALID`. `--ignore-certificate-errors-spki-list` makes the test browser accept that one certificate key and nothing else; it works only together with `--user-data-dir`. Do not use `--ignore-certificate-errors`, which turns off the check for every site, sign-in pages included. When the certificate is replaced with a new key, compute the new hash and change the flag:
+
+```bash
+echo | openssl s_client -connect localhost:9505 -servername localhost 2>/dev/null \
+  | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der \
+  | openssl dgst -sha256 -binary | base64
+```
 
 ```bash
 systemctl --user reset-failed forge-playwright-browser.service 2>/dev/null
 systemd-run --user --unit=forge-playwright-browser \
   --setenv=DISPLAY=:9 \
   /home/ann40a/.cache/ms-playwright/chromium-1232/chrome-linux64/chrome \
-  --user-data-dir=/tmp/forge-playwright-profile \
+  --user-data-dir=/home/ann40a/.cache/forge-playwright-profile \
+  --ignore-certificate-errors-spki-list=hfPRvi+8tzwmfq8/EdB+xjx9rqxWglHmgm9SLGKLQOI= \
   --remote-debugging-port=9224 \
   --class=ForgePlaywright \
   --force-device-scale-factor=2 \
@@ -127,11 +150,12 @@ playwright-cli -s=forge-test snapshot
 
 ### 5. Stop what you started
 
-When testing is done, stop only the units you started in this session. Stop the browser before the display, because Chrome exits with its display:
+When testing is done, stop only the units you started in this session. Stop the browser and the keyboard watcher before the display, because both exit with their display:
 
 ```bash
 playwright-cli -s=forge-test close
 systemctl --user stop forge-playwright-browser.service
+systemctl --user stop forge-playwright-keyboard.service
 systemctl --user stop forge-playwright-display.service
 ```
 
