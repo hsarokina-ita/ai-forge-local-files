@@ -138,6 +138,8 @@ ps aux | grep -i "<servicename>" | grep -v grep
 
 Record every container and process you start, with its name or PID. When testing is done, stop only those: re-run the same check first to make sure you are stopping the instance you started, not one that predates your session. If you stopped a container to run its service from source, start that container again afterwards. Never leave anything you started running past the end of the testing session it was started for.
 
+This does not apply to a stack service you recreated on an image with the change under test, for example the frontend container on a locally built image. Leave it on that image when testing is done, because I usually want to see the change in action myself. Switch it back to its previous image only when I explicitly ask. Tell me which image it runs now and which image it ran before.
+
 ### Codex sandbox note
 
 Codex's sandbox has an isolated network namespace. A localhost check executed inside the sandbox can fail even when the service is running on the user's host.
