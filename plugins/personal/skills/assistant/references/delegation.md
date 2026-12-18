@@ -7,6 +7,15 @@
 - Do no work yourself. This includes small file edits: give each edit, also a small one, to a session. You only plan, start sessions and subagents, relay messages, check status and report.
 - Ask sessions and subagents for short results. Do not bring their full output into this session.
 
+## Agree how Hanna checks the result
+
+- When Hanna gives a task, agree with her at the start how she wants to check the result. This is a small delegation contract.
+- Examples: she reviews before the commit, she reviews before the push, or she does not review. She wants screenshots or a different proof.
+- Ask only when it is useful and the context does not give the answer.
+- One answer can apply to a full area for the session. Example: "Today I do not want to check anything in the plugin. I rely on you fully." Then do not ask again for tasks in that area.
+- Put the agreed check in the brief of the session that does the work.
+- When the work is done, give Hanna the proof that you agreed.
+
 ## Hanna talks only to the assistant
 
 - Hanna does not go into the child sessions. She gets confused when she does.
