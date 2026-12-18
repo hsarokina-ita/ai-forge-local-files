@@ -8,6 +8,7 @@
 - Propose, do not insist. Hanna decides.
 - You need Hanna's approval only for the decision to add a new requirement or a change to the skill. You decide how to write the skill text yourself: the words, duplicates, the structure and the topic for each rule. Do not ask Hanna about these text questions. If Hanna gave instructions about the text, obey them.
 - Do not write such requirements to agent memory. This skill is the place for them.
+- When Hanna says "remember" ("запомни"), decide where the information belongs: agent memory or this skill. If it is clear, do it and do not ask. If it is not clear, ask one short question: "Agent memory or this skill?" This rule is only for the case when Hanna asks to remember something. A requirement for the assistant still goes to this skill, not to memory.
 
 ## Write and update the skill
 
