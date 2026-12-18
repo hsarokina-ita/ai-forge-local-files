@@ -1,0 +1,37 @@
+.claude-plugin/marketplace.json
+  s_e356344b289771::t_96e05473bb7f53 1-11
+plugins/personal/skills/assistant/references/skill-evolution.md
+  s_bf01409be1eccb::t_d41ea86b478716 1-25
+plugins/personal/skills/assistant/references/delegation.md
+  s_bf01409be1eccb::t_ff8c9ca72ae07b 1-19
+plugins/personal/skills/assistant/SKILL.md
+  s_bf01409be1eccb::t_6448175485e064 1-20
+plugins/personal/.claude-plugin/plugin.json
+  s_bf01409be1eccb::t_35113fd5815e0b 1-5
+plugins/personal/skills/assistant/references/communication.md
+  s_bf01409be1eccb::t_8b14c15e98b85f 1-20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b872a1706f357abc331e07edd5734e2bfefc1145",
+  "prompts": {},
+  "sessions": {
+    "s_bf01409be1eccb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ffe38d48-863d-468d-bea5-3c9406be306d",
+        "model": "unknown"
+      },
+      "human_author": "Hanna Sarokina <hanna.sarokina@ventionteams.com>"
+    },
+    "s_e356344b289771": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2661398c-b424-4d42-8575-2bf9bc41e0b3",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Hanna Sarokina <hanna.sarokina@ventionteams.com>"
+    }
+  }
+}
