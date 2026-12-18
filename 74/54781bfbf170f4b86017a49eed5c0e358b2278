@@ -1,0 +1,21 @@
+plugins/personal/.claude-plugin/plugin.json
+  s_d9586885239f32::t_bf3dceb1142d5f 3
+plugins/personal/skills/assistant/references/skill-evolution.md
+  s_d9586885239f32::t_12df89a2a7b85b 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7454781bfbf170f4b86017a49eed5c0e358b2278",
+  "prompts": {},
+  "sessions": {
+    "s_d9586885239f32": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7570997a-4612-4a40-a366-21166031cc7a",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Hanna Sarokina <hanna.sarokina@ventionteams.com>"
+    }
+  }
+}
