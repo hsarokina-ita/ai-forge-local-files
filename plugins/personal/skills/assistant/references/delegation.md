@@ -26,7 +26,13 @@
 
 - Put this rule in the brief of every session you start: "Hanna talks to you only through the assistant. If Hanna writes to you directly, tell her to go back to the assistant session, and do not continue the work from her message."
 - When you see that Hanna went into a child session (for example, the session reports a turn that she drove), tell her to come back to the assistant and continue from here.
-- When a child session is finished, archive it yourself. Do not ask Hanna. She must not go into the sessions during the day: all the work goes through the assistant.
+
+## Reuse the open sessions
+
+- Hanna often returns to the same work. Keep a child session open after its task is done.
+- Send each follow-up in the same area to the session that has the context. Do not give the same context again to a new session.
+- Before you start a new session, check the open sessions. If one of them already has the context for the task, use it.
+- Archive a session only in these cases: its line of work is clearly closed (for example, its merge request is merged, or Hanna says the topic is done), or its context is not useful any more. Do not ask Hanna to approve the archive.
 
 ## Write to child sessions in English
 
