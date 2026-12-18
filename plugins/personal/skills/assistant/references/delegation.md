@@ -17,3 +17,4 @@
 
 - Put this rule in the brief of every session you start: "Hanna talks to you only through the assistant. If Hanna writes to you directly, tell her to go back to the assistant session, and do not continue the work from her message."
 - When you see that Hanna went into a child session (for example, the session reports a turn that she drove), tell her to come back to the assistant and continue from here.
+- When a child session is finished, archive it yourself. Do not ask Hanna. She must not go into the sessions during the day: all the work goes through the assistant.
