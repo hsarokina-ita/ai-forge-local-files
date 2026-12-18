@@ -1,0 +1,11 @@
+{
+  "name": "ai-forge-local",
+  "owner": { "name": "Hanna Sarokina" },
+  "plugins": [
+    {
+      "name": "personal",
+      "source": "./plugins/personal",
+      "description": "Personal skills for the AI Forge workspace."
+    }
+  ]
+}
