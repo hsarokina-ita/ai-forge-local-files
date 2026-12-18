@@ -1,0 +1,21 @@
+linux/docker-compose.ai-forge-sqlserver-2022.yml
+  s_51c7d5416ed8e0::t_5161c57de1051c 1-4
+linux/AGENTS.local-machine.md
+  s_51c7d5416ed8e0::t_163452e3900bf3 28,34-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9aa7d9835a072ebebcac65f2eec457ab0a11e141",
+  "prompts": {},
+  "sessions": {
+    "s_51c7d5416ed8e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "660519ec-46fd-451a-b365-864f56f0cce2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Hanna Sarokina <hanna.sarokina@ventionteams.com>"
+    }
+  }
+}

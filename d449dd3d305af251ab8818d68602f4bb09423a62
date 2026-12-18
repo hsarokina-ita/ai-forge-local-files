@@ -1,0 +1,19 @@
+AGENTS.local.md
+  s_480ee858d42bd4::t_43811ab50800ce 141-142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d449dd3d305af251ab8818d68602f4bb09423a62",
+  "prompts": {},
+  "sessions": {
+    "s_480ee858d42bd4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_480ee858d42bd4",
+        "model": "unknown"
+      },
+      "human_author": "Hanna Sarokina <hanna.sarokina@ventionteams.com>"
+    }
+  }
+}

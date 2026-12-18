@@ -1,0 +1,21 @@
+AGENTS.local.md
+  s_1054b5cfcd588e::t_e4cff0d42ec93d 5,104,163
+macos/AGENTS.local-machine.md
+  s_1054b5cfcd588e::t_0114288f037b74 1,3-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fb283ec668c883ebc19bb29e0313a0e2f399ef5c",
+  "prompts": {},
+  "sessions": {
+    "s_1054b5cfcd588e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f72713fe-985d-41f5-b54f-a86baba1c6a7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Hanna Sarokina <hanna.sarokina@ventionteams.com>"
+    }
+  }
+}
