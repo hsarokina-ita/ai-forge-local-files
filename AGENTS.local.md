@@ -95,7 +95,9 @@ Tests, linters, type checks, builds and other commands that take more than a few
 
 ## Running the app stack
 
-You may start, stop and redeploy any part of the app stack yourself — infrastructure, backend services, API gateways and the frontend — but only in Docker. Use the platform's Docker Compose scripts (see the `local-development` skill), or write your own commands and scripts when they fit the task better: `docker compose` on single services, `docker run`, a compose override file, a rebuild of one image. Keep such on-demand scripts out of the repositories (put them in your scratchpad), and they follow the same port rules as everything else. Do not launch the frontend on the host: no `yarn start`, `yarn start:local`, `npm start`, `npm run dev`, `pnpm dev`, `turbo run start`, or any equivalent command. The one host process you may start is a backend service under test, run from source as described below.
+Run the applications only in Docker: infrastructure, backend services, API gateways and the frontend, for AI Forge and every other application in the workspace. Never run an application outside Docker unless I ask for it. Outside Docker means on the host from source: `yarn start`, `npm start`, `npm run dev`, `pnpm dev`, `turbo run start`, `dotnet run`, `dotnet watch`, or any equivalent command.
+
+You may start, stop, restart and rebuild containers yourself without asking. Use the platform's Docker Compose scripts (see the `local-development` skill), or write your own commands and scripts when they fit the task better: `docker compose` on single services, `docker run`, a compose override file, a rebuild of one image. Keep such on-demand scripts out of the repositories (put them in your scratchpad), and they follow the same port rules as everything else.
 
 ### Check before you start — never a second instance
 
@@ -121,18 +123,21 @@ curl -fsS -o /dev/null -w 'HTTP %{http_code}\n' --max-time 5 \
 ss -ltnp | grep ':8306 '
 ```
 
-- If the port already serves the application, in Docker or on the host, reuse it and start nothing.
-- If the port is held by something else, do not start the service on another port and do not remap the port in the compose files. Tell the user what holds the port and wait.
-
-If a service you started reports that its port is busy and falls back to another port, stop it immediately. Do not test against the fallback port. Re-evaluate the existing process, configured protocol, host, and port before deciding what to do next.
-
-### Backend service under test from source
-
-To test a backend change, you may run the service under test from source: stop its Docker container, then run it with `dotnet run` as the `local-development` skill describes. Apply the same port check first. If the service exposes no port (e.g. a background worker with no HTTP listener, such as `ai.metricservice`), check the process list for its executable path instead:
+  A service with no port (e.g. a background worker with no HTTP listener, such as `ai.metricservice`) has no port to check. Look for its container in `docker ps`, and for a host process with its executable path:
 
 ```bash
 ps aux | grep -i "<servicename>" | grep -v grep
 ```
+
+- If the service already runs, in Docker or on the host, reuse it and start nothing.
+- If the port is held by something else, do not start the service on another port and do not remap the port in the compose files. Tell the user what holds the port and wait.
+- Check that the services it depends on are up (database, message broker, the services it calls). Start the missing ones in Docker, with the same checks.
+
+If a service you started reports that its port is busy and falls back to another port, stop it immediately. Do not test against the fallback port. Re-evaluate the existing process, configured protocol, host, and port before deciding what to do next.
+
+### Running from source when I ask
+
+When I ask you to run a service from source, stop its Docker container first, then run it as the `local-development` skill describes, with the same checks.
 
 ### Stop what you started
 
