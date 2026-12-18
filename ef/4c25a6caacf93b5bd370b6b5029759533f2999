@@ -1,0 +1,21 @@
+plugins/personal/.claude-plugin/plugin.json
+  s_67aca99e35b772::t_120bac325059e1 3
+plugins/personal/skills/assistant/references/delegation.md
+  s_67aca99e35b772::t_18ac672db02f70 10-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ef4c25a6caacf93b5bd370b6b5029759533f2999",
+  "prompts": {},
+  "sessions": {
+    "s_67aca99e35b772": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "abfbcbeb-bcb2-4538-845f-76dcaacd06aa",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Hanna Sarokina <hanna.sarokina@ventionteams.com>"
+    }
+  }
+}
