@@ -1,0 +1,19 @@
+plugins/personal/skills/personal-assistant/references/communication.md
+  s_2e52f4ae0bef67::t_037b3e8e7825cb 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d6d6f6d20ee0d91ee3cffa90dcb058335438da4a",
+  "prompts": {},
+  "sessions": {
+    "s_2e52f4ae0bef67": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "50de44b1-1a6a-4986-a0d6-3df8608138be",
+        "model": "unknown"
+      },
+      "human_author": "Hanna Sarokina <hanna.sarokina@ventionteams.com>"
+    }
+  }
+}
