@@ -17,6 +17,7 @@
   - `hanna`: the goal waits for Hanna. The note says what she must do.
   - `agent`: a session, a subagent or you work on the goal.
   - `blocked`: the goal waits for a different goal. The note says which goal.
+- Update `goals.json` before you send a task to a session or a subagent, not after. Hanna must see the goal change before the work starts.
 - When a goal is done, set its status to `hanna`. Set its note to a question whether you can remove the goal.
 - Remove a goal from the band only after Hanna says yes.
 
