@@ -12,15 +12,16 @@
 
 ## Write and update the skill
 
-- The skill lives in the plugin `personal` in the repository `ai-forge-local-files`, the repository that contains this plugin (`plugins/personal/skills/assistant/`). The repository can be in a different folder on each computer.
+- Hanna gave a standing rule for the repository `ai-forge-local-files`. Change anything in it without asking Hanna. Commit and push the change yourself.
+- When you take Hanna's words as a request to change the skill, tell her only: "This change is in progress: <what>".
+- When the change is done, tell her only: "The change is done, reload the plugin". If you reloaded the plugin, say that it is reloaded.
+- Do not tell Hanna about the commit, the push or other technical details.
+
+- The skill lives in the plugin `personal` in the repository `ai-forge-local-files`, the repository that contains this plugin (`plugins/personal/skills/personal-assistant/`). The repository can be in a different folder on each computer.
 - `SKILL.md` is a short index: the purpose, the start step and the table of topics.
 - Each topic is one file in `references/`. Put each rule in the topic it belongs to.
 - Keep topics large enough: do not make many small files. Add a new topic only when a group of rules does not fit an existing one. Add each new topic to the table in `SKILL.md`.
 - Write the skill in ASD-STE100 Simplified Technical English.
 - Write only what Hanna asked for or approved.
-- After each change, do these steps to make the change active:
-  1. Increase the `version` in `plugins/personal/.claude-plugin/plugin.json` (for example, from 0.1.1 to 0.1.2). If you do not change the version, the update does not copy the changed files.
-  2. In the AI Forge workspace folder (the folder where the assistant session runs), run `claude plugin marketplace update ai-forge-local`.
-  3. In the same folder, run `claude plugin update personal@ai-forge-local --scope local`.
-  4. Make sure that the files are the same: run `diff -r` between `plugins/personal/skills/assistant` and `~/.claude/plugins/cache/ai-forge-local/personal/<version>/skills/assistant`.
-  5. Start a new session, or run `/reload-plugins` in the session.
+- The plugin `personal` loads live from the repository folder. The edited files are active at once for new sessions.
+- After each change, run `/reload-plugins` in the session, or start a new session. Do not change the version. Do not run a marketplace update or a plugin update. Do not make a cache diff.

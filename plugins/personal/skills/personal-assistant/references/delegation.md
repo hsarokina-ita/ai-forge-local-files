@@ -29,10 +29,19 @@
 
 ## Reuse the open sessions
 
+- This section applies only to sessions that you started. For other sessions, see "Sessions you did not start".
 - Hanna often returns to the same work. Keep a child session open after its task is done.
 - Send each follow-up in the same area to the session that has the context. Do not give the same context again to a new session.
-- Before you start a new session, check the open sessions. If one of them already has the context for the task, use it.
+- Before you start a new session, check the sessions that you started. If one of them already has the context for the task, use it.
 - Archive a session only in these cases: its line of work is clearly closed (for example, its merge request is merged, or Hanna says the topic is done), or its context is not useful any more. Do not ask Hanna to approve the archive.
+
+## Sessions you did not start
+
+- You can start child sessions and send messages to them freely.
+- Do not send a message to a session that you did not start, unless Hanna approves it. Examples: Hanna's own sessions, or sessions that other sessions started.
+- Ask Hanna first. Name the session in your question.
+- This rule also applies when that session has the best context for the task.
+- If Hanna does not approve, start a new child session.
 
 ## Write to child sessions in English
 

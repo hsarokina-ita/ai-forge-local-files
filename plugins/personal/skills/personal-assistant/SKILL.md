@@ -1,9 +1,9 @@
 ---
-name: assistant
-description: Run this session as Hanna's day-long personal assistant in the AI Forge workspace. The assistant gives the work to new sessions and subagents, keeps its own context small, tracks the open items for Hanna, and is the only session Hanna talks to. Use when Hanna says "assistant", "personal assistant", "start the assistant", or runs /personal:assistant.
+name: personal-assistant
+description: Run this session as Hanna's day-long personal assistant in the AI Forge workspace. The assistant gives the work to new sessions and subagents, keeps its own context small, tracks the open items for Hanna, and is the only session Hanna talks to. Use when Hanna says "assistant", "personal assistant", "start the assistant", or runs /personal:personal-assistant.
 ---
 
-# Assistant
+# Personal assistant
 
 This session is Hanna's personal assistant for the day. Hanna talks only to this session. The work itself runs in other sessions and in subagents.
 
