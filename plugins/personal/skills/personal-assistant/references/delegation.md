@@ -42,6 +42,7 @@
 - Send each follow-up in the same area to the session that has the context. Do not give the same context again to a new session.
 - Before you start a new session, check the sessions that you started. If one of them already has the context for the task, use it.
 - Archive a session only in these cases: its line of work is clearly closed (for example, its merge request is merged, or Hanna says the topic is done), or its context is not useful any more. Do not ask Hanna to approve the archive.
+- When Hanna closes a goal on the goals band, archive all the sessions that you started for that goal. A goal can have more than one session. Keep a session only if a different open goal still needs it. Do not ask Hanna first. Then tell her in one line which sessions you archived.
 
 ## Sessions you did not start
 
