@@ -1,0 +1,19 @@
+plugins/personal/skills/personal-assistant/references/delegation.md
+  s_2e52f4ae0bef67::t_d963e28a3c0291 45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5f3cd6689129b2dcd0985dcb9a3d8bf079d28d3e",
+  "prompts": {},
+  "sessions": {
+    "s_2e52f4ae0bef67": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "50de44b1-1a6a-4986-a0d6-3df8608138be",
+        "model": "unknown"
+      },
+      "human_author": "Hanna Sarokina <hanna.sarokina@ventionteams.com>"
+    }
+  }
+}
