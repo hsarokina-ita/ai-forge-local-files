@@ -18,8 +18,8 @@ const BAND = {
 
 const SEED = {
   goals: [
-    { title: 'V1 Autonomous Work', status: 'waiting', note: 'ок на сообщение команде' },
-    { title: 'Скилл personal-assistant', status: 'background', note: 'пробуем панель целей' },
+    { title: 'V1 Autonomous Work', status: 'hanna', note: 'ок на сообщение команде' },
+    { title: 'Скилл personal-assistant', status: 'blocked', note: 'пробуем панель целей' },
   ],
 }
 
@@ -27,7 +27,12 @@ test('parse keeps at most five goals and fixes unknown status', async () => {
   const many = { goals: Array.from({ length: 7 }, (_, i) => ({ title: `g${i}`, status: 'x' })) }
   const out = parseGoals(JSON.stringify(many))
   expect(out.goals.length).toBe(5)
-  expect(out.goals[0].status).toBe('in_progress')
+  expect(out.goals[0].status).toBe('agent')
+  const old = parseGoals(JSON.stringify({ goals: [
+    { title: 'a', status: 'waiting' }, { title: 'b', status: 'in_progress' },
+    { title: 'c', status: 'background' }, { title: 'd', status: 'done' },
+  ] }))
+  expect(old.goals.map(g => g.status).join()).toBe('hanna,agent,blocked,done')
   expect(parseGoals('{').error).toBe('goals.json: не читается как JSON')
 })
 
@@ -43,8 +48,9 @@ test('the band shows the goals from the file, on every surface', async ($, on) =
   for (const surface of ['terminal', 'desktop', 'vscode', 'mobile'] as const) {
     const ui = await $.ui.mount({ ...BAND, surface })
     expect((await ui.find({ type: 'Text', text: /V1 Autonomous/ }))?.text).toBe('V1 Autonomous Work')
-    expect((await ui.find({ type: 'Text', text: /ждёт/ }))?.text).toBe('ждёт тебя')
+    expect((await ui.find({ type: 'Text', text: /ждёт вас/ }))?.text).toBe('ждёт вас')
     expect((await ui.find({ type: 'Text', text: /панель/ }))?.text).toBe('— пробуем панель целей')
+    expect((await ui.find({ type: 'Text', text: /другую/ }))?.text).toBe('ждёт другую цель')
     await ui.unmount()
   }
 })

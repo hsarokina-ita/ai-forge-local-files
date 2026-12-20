@@ -11,25 +11,35 @@ const MAX_GOALS = 5
 const goals = atom(
   { plugin: 'personal', key: 'goals' } as const,
   { goals: [], error: null },
-  { shape: 'goals-1' },
+  { shape: 'goals-2' },
 )
 
 const LABEL: Record<GoalStatus, string> = {
-  in_progress: 'в работе',
-  waiting: 'ждёт тебя',
-  background: 'фоном',
+  hanna: 'ждёт вас',
+  agent: 'у агента',
+  blocked: 'ждёт другую цель',
   done: 'готово',
 }
 
 const COLOR: Record<GoalStatus, string> = {
-  in_progress: 'suggestion',
-  waiting: 'warning',
-  background: 'inactive',
+  hanna: 'warning',
+  agent: 'suggestion',
+  blocked: 'inactive',
   done: 'success',
 }
 
-const isStatus = (value: unknown): value is GoalStatus =>
-  typeof value === 'string' && value in LABEL
+// Old keys from the first version of the file.
+const OLD: Record<string, GoalStatus> = {
+  waiting: 'hanna',
+  in_progress: 'agent',
+  background: 'blocked',
+}
+
+const toStatus = (value: unknown): GoalStatus => {
+  if (typeof value !== 'string') return 'agent'
+  if (value in LABEL) return value as GoalStatus
+  return OLD[value] ?? 'agent'
+}
 
 export const parseGoals = (text: string): Goals => {
   let data: unknown
@@ -50,7 +60,7 @@ export const parseGoals = (text: string): Goals => {
     if (typeof one?.title !== 'string' || one.title.trim() === '') continue
     parsed.push({
       title: one.title.trim(),
-      status: isStatus(one.status) ? one.status : 'in_progress',
+      status: toStatus(one.status),
       ...(typeof one.note === 'string' && one.note.trim() !== ''
         ? { note: one.note.trim() }
         : {}),

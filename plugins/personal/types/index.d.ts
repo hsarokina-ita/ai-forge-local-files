@@ -1,4 +1,4 @@
-export type GoalStatus = 'in_progress' | 'waiting' | 'background' | 'done'
+export type GoalStatus = 'hanna' | 'agent' | 'blocked' | 'done'
 
 export type Goal = { title: string; status: GoalStatus; note?: string }
 
