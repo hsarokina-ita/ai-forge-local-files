@@ -54,3 +54,31 @@ test('the band shows the goals from the file, on every surface', async ($, on) =
     await ui.unmount()
   }
 })
+
+test('a long note wraps alone; status and title stay on one line', async ($, on) => {
+  const note = 'нужен ок на слоты от команды, потом сообщение в канал и ответ на вопросы по срокам '.repeat(3)
+  on('env.get', () => ({ value: '/home/test' }))
+  on('fs.stat', () => ({ value: { version: 2, size: 10 } }))
+  on('fs.read', () => ({
+    value: JSON.stringify({ goals: [{ title: 'V1: слоты', status: 'hanna', note }] }),
+  }))
+  on('clock.every', () => ({ value: undefined }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+
+  for (const surface of ['terminal', 'desktop', 'vscode', 'mobile'] as const) {
+    const ui = await $.ui.mount({ ...BAND, surface, props: { ...BAND.props, bodyColumns: 40 } })
+    const status = await ui.find({ key: 'status' })
+    const title = await ui.find({ key: 'title' })
+    const rest = await ui.find({ key: 'note' })
+    expect(status?.props.flexShrink).toBe(0)
+    expect(title?.props.flexShrink).toBe(0)
+    expect(rest?.props.flexShrink).toBe(1)
+    expect(rest?.props.flexGrow).toBe(1)
+    expect((await ui.find({ type: 'Text', text: /ждёт вас/ }))?.props.wrap).toBe('clip')
+    expect((await ui.find({ type: 'Text', text: /^V1: слоты$/ }))?.props.wrap).toBe('clip')
+    expect((await ui.find({ type: 'Text', text: /сроки|срокам/ }))?.props.wrap).toBe('wrap')
+    await ui.unmount()
+  }
+})

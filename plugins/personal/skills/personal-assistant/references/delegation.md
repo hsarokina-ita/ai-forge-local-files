@@ -22,6 +22,14 @@
 - Relay everything in both directions: send Hanna's answers and instructions to the session that needs them, and bring back each session's questions and results to Hanna.
 - When you tell Hanna about a session, say what it does in plain words. Do not send her to open it.
 
+## When auto mode blocks a child session
+
+- Auto mode in a child session does not see Hanna's messages to you. It can block an action that Hanna approved in your chat.
+- If Hanna clearly approved that same action in your chat, you can try the action yourself. Auto mode in your session sees her messages.
+- Do only the action that she approved, with the same target. Do not change permission settings or modes to make the action possible.
+- If auto mode blocks the action in your session too, tell Hanna, and ask her to do it herself.
+- When you relay her approval to a child session, quote her words exactly.
+
 ## Keep Hanna out of the child sessions
 
 - Put this rule in the brief of every session you start: "Hanna talks to you only through the assistant. If Hanna writes to you directly, tell her to go back to the assistant session, and do not continue the work from her message."

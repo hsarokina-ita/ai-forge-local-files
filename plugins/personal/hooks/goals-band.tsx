@@ -115,14 +115,26 @@ export const register: Register = on => {
       <Box flexDirection="column">
         {state.error !== null && <Text color="error">{state.error}</Text>}
         {state.goals.map(goal => (
-          <Box gap="sm">
-            <Text color={COLOR[goal.status]} bold>
-              {LABEL[goal.status]}
-            </Text>
-            <Text bold>
-              {goal.title}
-            </Text>
-            {goal.note !== undefined && <Text dimColor>— {goal.note}</Text>}
+          // Status and title keep their natural width on one line; only the
+          // note takes the rest of the row and wraps.
+          <Box flexDirection="row" alignItems="flex-start" gap="sm">
+            <Box key="status" flexShrink={0}>
+              <Text color={COLOR[goal.status]} bold wrap="clip">
+                {LABEL[goal.status]}
+              </Text>
+            </Box>
+            <Box key="title" flexShrink={0}>
+              <Text bold wrap="clip">
+                {goal.title}
+              </Text>
+            </Box>
+            {goal.note !== undefined && (
+              <Box key="note" flexGrow={1} flexShrink={1} minWidth={0}>
+                <Text dimColor wrap="wrap">
+                  — {goal.note}
+                </Text>
+              </Box>
+            )}
           </Box>
         ))}
       </Box>
