@@ -18,27 +18,27 @@ const LABEL: Record<GoalStatus, string> = {
   hanna: 'ждёт вас',
   agent: 'у агента',
   blocked: 'ждёт другую цель',
-  done: 'готово',
 }
 
 const COLOR: Record<GoalStatus, string> = {
   hanna: 'warning',
   agent: 'suggestion',
   blocked: 'inactive',
-  done: 'success',
 }
 
-// Old keys from the first version of the file.
+// Old keys from earlier versions of the file. A finished goal waits for
+// Hanna's yes to remove it.
 const OLD: Record<string, GoalStatus> = {
   waiting: 'hanna',
   in_progress: 'agent',
   background: 'blocked',
+  done: 'hanna',
 }
 
 const toStatus = (value: unknown): GoalStatus => {
   if (typeof value !== 'string') return 'agent'
-  if (value in LABEL) return value as GoalStatus
-  return OLD[value] ?? 'agent'
+  if (Object.hasOwn(LABEL, value)) return value as GoalStatus
+  return Object.hasOwn(OLD, value) ? OLD[value] : 'agent'
 }
 
 export const parseGoals = (text: string): Goals => {
@@ -119,7 +119,7 @@ export const register: Register = on => {
             <Text color={COLOR[goal.status]} bold>
               {LABEL[goal.status]}
             </Text>
-            <Text bold={goal.status !== 'done'} dimColor={goal.status === 'done'}>
+            <Text bold>
               {goal.title}
             </Text>
             {goal.note !== undefined && <Text dimColor>— {goal.note}</Text>}

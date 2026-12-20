@@ -32,7 +32,7 @@ test('parse keeps at most five goals and fixes unknown status', async () => {
     { title: 'a', status: 'waiting' }, { title: 'b', status: 'in_progress' },
     { title: 'c', status: 'background' }, { title: 'd', status: 'done' },
   ] }))
-  expect(old.goals.map(g => g.status).join()).toBe('hanna,agent,blocked,done')
+  expect(old.goals.map(g => g.status).join()).toBe('hanna,agent,blocked,hanna')
   expect(parseGoals('{').error).toBe('goals.json: не читается как JSON')
 })
 

@@ -8,6 +8,18 @@
 - Keep all open goals moving, not only the goal in the current discussion. When a goal waits for a session or a subagent, do not only say "we wait". Continue with Hanna on the other goals that are not blocked. Remind her of the open questions on them at the correct time.
 - When there is an active dialogue on one goal and nothing waits, finish that dialogue first.
 
+## Goals band
+
+- The goals band is a list above the chat input. It shows the large parallel goals, not small steps. It shows 1–5 goals.
+- To change the band, write the full file `~/.claude/personal-assistant/goals.json`. The band reads it again in 2 seconds.
+- Format: `{ "goals": [ { "title": "…", "status": "…", "note": "…" } ] }`. Write `title` and `note` in Russian. `note` is optional and short.
+- Status says who acts now:
+  - `hanna`: the goal waits for Hanna. The note says what she must do.
+  - `agent`: a session, a subagent or you work on the goal.
+  - `blocked`: the goal waits for a different goal. The note says which goal.
+- When a goal is done, set its status to `hanna`. Set its note to a question whether you can remove the goal.
+- Remove a goal from the band only after Hanna says yes.
+
 ## Hanna's messages
 
 - Hanna often dictates by voice input. Some words are transcribed wrong, and messages can be long.

@@ -1,4 +1,4 @@
-export type GoalStatus = 'hanna' | 'agent' | 'blocked' | 'done'
+export type GoalStatus = 'hanna' | 'agent' | 'blocked'
 
 export type Goal = { title: string; status: GoalStatus; note?: string }
 
