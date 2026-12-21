@@ -29,7 +29,7 @@ Open the app with:
 ```bash
 npx --yes @playwright/cli \
   --config=.playwright-cli/ai-forge-chromium.config.json \
-  open http://localhost:8306/
+  open http://localhost:9505/
 ```
 
 - Use `npx`; a global `playwright-cli` installation is not required.
