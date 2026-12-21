@@ -1,0 +1,14 @@
+plugins/personal/skills/personal-assistant/references/delegation.md
+  h_15d3eda3ca68de 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "40a49f14b0d5d55625ae327152a78afc94299c43",
+  "prompts": {},
+  "humans": {
+    "h_15d3eda3ca68de": {
+      "author": "Hanna Sarokina <hanna.sarokina@ventionteams.com>"
+    }
+  }
+}
