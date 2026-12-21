@@ -104,40 +104,17 @@ You may start, stop, restart and rebuild containers yourself without asking. Use
 Before starting anything, check whether it is already running:
 
 - Check that Docker is running with `docker info`. If it is not, start it as `AGENTS.local-machine.md` says and wait until `docker info` answers. If it fails to start, tell the user.
-- List the containers that are already up:
-
-```bash
-docker ps --format '{{.Names}}\t{{.Ports}}'
-```
-
-- Check every host port the part you start will bind. For an HTTP service, check whether it already serves the application, for example the AI Forge frontend:
-
-```bash
-curl -fsS -o /dev/null -w 'HTTP %{http_code}\n' --max-time 5 \
-  http://localhost:8306/
-```
-
-  For any port, check whether something listens on it at all:
-
-```bash
-ss -ltnp | grep ':8306 '
-```
-
-  A service with no port (e.g. a background worker with no HTTP listener, such as `ai.metricservice`) has no port to check. Look for its container in `docker ps`, and for a host process with its executable path:
-
-```bash
-ps aux | grep -i "<servicename>" | grep -v grep
-```
-
-- If the service already runs, in Docker or on the host, reuse it and start nothing.
-- If the port is held by something else, do not start the service on another port and do not remap the port in the compose files. Tell the user what holds the port and wait.
-- Check that the services it depends on are up (database, message broker, the services it calls). Start the missing ones in Docker, with the same checks.
-
-If a service you started reports that its port is busy and falls back to another port, stop it immediately. Do not test against the fallback port. Re-evaluate the existing process, configured protocol, host, and port before deciding what to do next.
+- Check the platform's stack: list its containers with `docker ps -a`, filtered by the compose project (for example `docker ps -a --filter label=com.docker.compose.project=wod-ai-forge --format '{{.Names}}\t{{.Status}}'`).
+  - If the service's container runs, reuse it and start nothing.
+  - If its container exists but is stopped, start it.
+  - If it has no container, start only the missing services with the platform's Docker Compose.
+- If Compose cannot start a service because a port is busy, do not remap the port. Tell the user what holds the port and wait.
 
 ### Running from source when I ask
 
 When I ask you to run a service from source, stop its Docker container first, then run it as the `local-development` skill describes, with the same checks.
+
+If a service you started reports that its port is busy and falls back to another port, stop it immediately. Do not test against the fallback port. Re-evaluate the existing process, configured protocol, host, and port before deciding what to do next.
 
 ### Stop what you started
 
