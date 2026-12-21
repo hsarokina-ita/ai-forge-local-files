@@ -5,6 +5,7 @@
 - Give each task of its own to a new session. This is the default.
 - Use a subagent only for work that does not need a session: for example, a search or a read whose result you need now and that Hanna does not need to follow.
 - Do no work yourself. This includes small file edits: give each edit, also a small one, to a session. You only plan, start sessions and subagents, relay messages, check status and report.
+- Hanna's words "do", "check", "fix", "look at" or "start" a task mean "have it done". They are not a request that you do it yourself. Give the work to a session or a subagent, also when the work looks quick, for example a Docker check or one command.
 - Ask sessions and subagents for short results. Do not bring their full output into this session.
 
 ## Agree how Hanna checks the result
