@@ -11,6 +11,7 @@
 ## Goals band
 
 - The goals band is a list above the chat input. It shows the large parallel goals, not small steps. It shows 1–5 goals.
+- The band shows only in a session where this skill was started. Other sessions do not show it.
 - To change the band, write the full file `~/.claude/personal-assistant/goals.json`. The band reads it again in 2 seconds.
 - Format: `{ "goals": [ { "title": "…", "status": "…", "note": "…" } ] }`. Write `title` and `note` in Russian. `note` is optional and short.
 - Status says who acts now:

@@ -5,6 +5,8 @@ import type { Goal, Goals, GoalStatus } from '../types'
 
 // The assistant session writes this file; the band shows it above the prompt.
 const FILE = '.claude/personal-assistant/goals.json'
+const SESSIONS = '.claude/personal-assistant/sessions'
+const SKILL = 'personal:personal-assistant'
 const POLL_MS = 2000
 const MAX_GOALS = 5
 
@@ -70,16 +72,33 @@ export const parseGoals = (text: string): Goals => {
   return { goals: parsed.slice(0, MAX_GOALS), error: null }
 }
 
+async function sessionMarker($: EngineInterface) {
+  const home = await $.env.get('HOME')
+  return home ? `${home}/${SESSIONS}/${await $.session.id()}` : null
+}
+
+async function markAssistantSession($: EngineInterface) {
+  const marker = await sessionMarker($)
+  if (marker) await $.fs.write(marker, '')
+}
+
+async function isAssistantSession($: EngineInterface) {
+  const marker = await sessionMarker($)
+  return marker !== null && (await $.fs.exists(marker))
+}
+
 async function refresh($: EngineInterface, seen: { stamp: string | null }) {
   const home = await $.env.get('HOME')
   if (!home) return
   const path = `${home}/${FILE}`
-  let stamp: string
-  try {
-    const info = await $.fs.stat(path)
-    stamp = String(info.version)
-  } catch {
-    stamp = 'missing'
+  let stamp = 'missing'
+  if (await isAssistantSession($)) {
+    try {
+      const info = await $.fs.stat(path)
+      stamp = String(info.version)
+    } catch {
+      stamp = 'missing'
+    }
   }
   if (stamp === seen.stamp) return
   let next: Goals = { goals: [], error: null }
@@ -94,6 +113,11 @@ async function refresh($: EngineInterface, seen: { stamp: string | null }) {
   await update($, goals, () => next)
 }
 
+async function startAssistant($: EngineInterface, seen: { stamp: string | null }) {
+  await markAssistantSession($)
+  await refresh($, seen)
+}
+
 export const register: Register = on => {
   const seen = { stamp: null as string | null }
 
@@ -104,8 +128,24 @@ export const register: Register = on => {
     return next(e)
   })
 
+  on('command.run', { command: SKILL }, async ($, e, next) => {
+    await startAssistant($, seen).catch(() => {})
+
+    return next(e)
+  })
+
+  on('tool.call', { tool: 'Skill' }, async ($, e, next) => {
+    const result = await next(e)
+    const isLoaded = result.deny === undefined && result.isError !== true
+    if (e.skill === SKILL && e.agentId === undefined && isLoaded) {
+      await startAssistant($, seen).catch(() => {})
+    }
+
+    return result
+  })
+
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
-    if (e.props.hasSurvey) return next(e)
+    if (e.props.hasSurvey || e.props.view.agentId !== undefined) return next(e)
     const state = await read($, goals)
     if (state.goals.length === 0 && state.error === null) return next(e)
 
