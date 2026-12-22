@@ -1,0 +1,23 @@
+plugins/personal/hooks/goals-band.test.tsx
+  s_c33b49edfa0d7f::t_c928205f0c3547 41-42,63-64,89-146
+plugins/personal/hooks/goals-band.tsx
+  s_c33b49edfa0d7f::t_4432c0d62b2cd1 8-9,75-89,94-101,116-120,131-146,148
+plugins/personal/skills/personal-assistant/references/communication.md
+  s_c33b49edfa0d7f::t_b57d0a9dc266d1 14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1a5f6bd5bef54049adf48f95152d2908a558c0d4",
+  "prompts": {},
+  "sessions": {
+    "s_c33b49edfa0d7f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "70e403b4-ee29-4c29-87ee-4fdd601c9b25",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Hanna Sarokina <hanna.sarokina@ventionteams.com>"
+    }
+  }
+}
