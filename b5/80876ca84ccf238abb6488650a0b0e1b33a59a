@@ -1,0 +1,14 @@
+plugins/personal/skills/personal-assistant/references/communication.md
+  h_15d3eda3ca68de 25-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b580876ca84ccf238abb6488650a0b0e1b33a59a",
+  "prompts": {},
+  "humans": {
+    "h_15d3eda3ca68de": {
+      "author": "Hanna Sarokina <hanna.sarokina@ventionteams.com>"
+    }
+  }
+}
