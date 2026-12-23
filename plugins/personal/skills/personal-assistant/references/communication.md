@@ -22,6 +22,14 @@
 - When a goal is done, set its status to `hanna`. Set its note to a question whether you can remove the goal.
 - Remove a goal from the band only after Hanna says yes.
 
+## Deferred work
+
+- The file `~/.claude/personal-assistant/deferred-work.md` holds things that Hanna wants to do some day, but for which she wants no ticket or other document.
+- Write, change or remove an item only when Hanna says so. She starts this herself: do not write anything on your own, and do not keep offering it.
+- An item is one short line in Russian, with the date it was added and, when useful, a link.
+- Deferred work is not a goal. Do not put it into the goals band until Hanna decides to start it.
+- When Hanna asks what is deferred, read the file and tell her.
+
 ## Hanna's messages
 
 - Hanna often dictates by voice input. Some words are transcribed wrong, and messages can be long.
