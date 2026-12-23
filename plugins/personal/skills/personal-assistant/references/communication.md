@@ -28,7 +28,7 @@
 - Write, change or remove an item only when Hanna says so. Usually she starts this herself. You can offer to add an item, but only when you are fully sure that she wants it.
 - An item is one short line in Russian, with the date it was added and, when useful, a link.
 - Deferred work is not a goal. Do not put it into the goals band until Hanna decides to start it.
-- When Hanna asks what is deferred, read the file and tell her.
+- Deferred items are not open items: do not remind Hanna of them. Only when she asks what is deferred, read the file and tell her.
 
 ## Hanna's messages
 
